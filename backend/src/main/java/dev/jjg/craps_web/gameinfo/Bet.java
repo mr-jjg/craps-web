@@ -1,0 +1,30 @@
+package dev.jjg.craps_web.gameinfo;
+
+public enum Bet {
+    PASS_LINE_BET,
+    DONT_PASS_BET,
+    COME_BET,
+    DONT_COME_BET,
+    PLACE_BET_4,
+    PLACE_BET_5,
+    PLACE_BET_6,
+    PLACE_BET_8,
+    PLACE_BET_9,
+    PLACE_BET_10,
+    BUY_BET,
+    FIELD_BET,
+    HORN_BET_2,
+    HORN_BET_3,
+    HORN_BET_11,
+    HORN_BET_12,
+    ANY_CRAPS_BET,
+    ANY_SEVEN_BET,
+    HARDWAYS_BET_4,
+    HARDWAYS_BET_6,
+    HARDWAYS_BET_8,
+    HARDWAYS_BET_10,
+    CE_BET,
+    LAY_ODDS_BET,
+    BUY_ODDS_BET,
+    NO_BET;
+}

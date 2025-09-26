@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    image: craps-backend:latest
+    environment:
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+    restart: unless-stopped
+    networks: [appnet]
+
+  frontend:
+    build: ./frontend
+    image: craps-frontend:latest
+    restart: unless-stopped
+    depends_on: [backend]
+    # Bind to loopback so it's not public yet
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [appnet]
+
+networks:
+  appnet:
+

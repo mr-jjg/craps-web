@@ -1,0 +1,17 @@
+# Java / Spring Boot
+/backend/target/
+/backend/.mvn/
+/backend/*.log
+/backend/*.iml
+
+# Node / Angular
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+/frontend/*.log
+
+# General
+*.env
+.DS_Store
+.idea/
+.vscode/
