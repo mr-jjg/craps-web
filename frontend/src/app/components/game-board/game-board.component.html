@@ -1,0 +1,324 @@
+<div class="flex-container">
+    <div class="l-grid-container" (click)="onBetClick($event)" (contextmenu)="onBetClick($event)">
+        <div class="bet-area l-c1r1 nb-rb" data-bet="PASS_LINE_BET">
+            <span class="vertical-text rem2">PASS LINE</span>
+            <div class="chip-container PLB_1">
+                <div *ngFor="let chip of getRenderableChips('PASS_LINE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c1r7 nb-tr" data-bet="PASS_LINE_BET">
+            <div class="chip-container">
+            </div>
+        </div>
+        <div class="bet-area l-c2r1 nb-rb" data-bet="DONT_PASS_BET">
+            <span class="vertical-text rem2"><i>Don't Pass Bar</i></span>
+            <div class="chip-container DBP_1">
+                <div *ngFor="let chip of getRenderableChips('DONT_PASS_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c2r8 nb-tr" data-bet="DONT_PASS_BET">
+            <div class="chip-container">
+            </div>
+        </div>
+        <div class="bet-area l-c2r9 nb-tl" data-bet="PASS_LINE_BET">
+            <span class="rem2">PASS LINE</span>
+            <div class="chip-container PLB_2">
+                <div *ngFor="let chip of getRenderableChips('PASS_LINE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c3r1 nb-b" data-bet="DONT_COME_BET">
+            <span class="lh">Don't<br>Come<br>Bar</span>
+            <span class="large-dice lh">&#x2685; &#x2685;</span>
+            <div class="chip-container DCB">
+                <div *ngFor="let chip of getRenderableChips('DONT_COME_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c3r3 nb-b" data-bet="COME_BET">
+            <span class="text-red rem4">COME</span>
+            <div class="chip-container CB">
+                <div *ngFor="let chip of getRenderableChips('COME_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c3r5" data-bet="FIELD_BET">
+            <span class="text-yellow rem2">&#x2461; 3 &#x2027; 4 &#x2027; 9 &#x2027; 10 &#x2027; 11 &#x246B;<br>FIELD</span>
+            <div class="chip-container FB">
+                <div *ngFor="let chip of getRenderableChips('FIELD_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c3r8 nb-tl" data-bet="DONT_PASS_BET">
+            <span class="rem2 v-mid">
+                <i>Don't Pass Bar</i> 
+                <span class="large-dice">&#x2685; &#x2685;</span>
+            </span>
+            <div class="chip-container DBP_2">
+                <div *ngFor="let chip of getRenderableChips('DONT_PASS_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c5r1 nb-bl" data-bet="PLACE_BET_4">
+            <span class="rem2">4</span>
+            <div class="chip-container PB">
+                <div *ngFor="let chip of getRenderableChips('PLACE_BET_4'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c6r1 nb-bl" data-bet="PLACE_BET_5">
+            <span class="rem2">5</span>
+            <div class="chip-container PB">
+                <div *ngFor="let chip of getRenderableChips('PLACE_BET_5'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c7r1 nb-bl" data-bet="PLACE_BET_6">
+            <span class="slanted-text">SIX</span>
+            <div class="chip-container PB">
+                <div *ngFor="let chip of getRenderableChips('PLACE_BET_6'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c8r1 nb-bl" data-bet="PLACE_BET_8">
+            <span class="rem2">8</span>
+            <div class="chip-container PB">
+                <div *ngFor="let chip of getRenderableChips('PLACE_BET_8'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c9r1 nb-bl" data-bet="PLACE_BET_9">
+            <span class="slanted-text">NINE</span>
+            <div class="chip-container PB">
+                <div *ngFor="let chip of getRenderableChips('PLACE_BET_9'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c10r1 nb-bl" data-bet="PLACE_BET_10">
+            <span class="rem2">10</span>
+            <div class="chip-container PB">
+                <div *ngFor="let chip of getRenderableChips('PLACE_BET_10'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c10r3 nb-rbl" data-bet="CE_BET">
+            <span class="text-yellow rem15">&#x24B8;-&#x24BA;</span>
+            <div class="chip-container">
+                <div *ngFor="let chip of getRenderableChips('CE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c10r4 nb-" data-bet="CE_BET">
+            <span class="text-yellow rem15">&#x24B8;-&#x24BA;</span>
+            <div class="chip-container">
+                <div *ngFor="let chip of getRenderableChips('CE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c10r5 nb-" data-bet="CE_BET">
+            <span class="text-yellow rem15">&#x24B8;-&#x24BA;</span>
+            <div class="chip-container">
+                <div *ngFor="let chip of getRenderableChips('CE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c10r6 nb-" data-bet="CE_BET">
+            <span class="text-yellow rem15">&#x24B8;-&#x24BA;</span>
+            <div class="chip-container">
+                <div *ngFor="let chip of getRenderableChips('CE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c10r7 nb-" data-bet="CE_BET">
+            <span class="text-yellow rem15">&#x24B8;-&#x24BA;</span>
+            <div class="chip-container">
+                <div *ngFor="let chip of getRenderableChips('CE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area l-c10r8 nb-trl" data-bet="CE_BET">
+            <span class="text-yellow rem15">&#x24B8;-&#x24BA;</span>
+            <div class="chip-container">
+                <div *ngFor="let chip of getRenderableChips('CE_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="r-grid-container" (click)="onBetClick($event)" (contextmenu)="onBetClick($event)">
+        <div class="bet-area r-c1r1" data-bet="ANY_SEVEN_BET">
+            <span class="text-red rem2 lh">Seven
+                <span class="text-white rem15"><br>
+                    <i>4 to 1</i>
+                </span>
+            </span>
+            <div class="chip-container AB">
+                <div *ngFor="let chip of getRenderableChips('ANY_SEVEN_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c1r2 nb-t" data-bet="HARDWAYS_BET_6">
+            <span class="large-dice lh">&#x2682; &#x2682;</span>
+            <i>9 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HARDWAYS_BET_6'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c1r3 nb-t" data-bet="HARDWAYS_BET_4">
+            <span class="large-dice lh">&#x2681; &#x2681;</span>
+            <i>7 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HARDWAYS_BET_4'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c1r4 nb-t" data-bet="HORN_BET_2">
+            <span class="large-dice lh">&#x2680; &#x2680;</span>
+            <i>30 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HORN_BET_2'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c1r5 nb-t" data-bet="HORN_BET_3">
+            <span class="large-dice lh">&#x2680; &#x2681;</span>
+            <i>15 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HORN_BET_3'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c1r6 nb-t" data-bet="ANY_CRAPS_BET">
+            <span class="text-red rem2 lh">Any Craps
+                <span class="text-white rem15"><br>
+                    <i>7 to 1</i>
+                </span>
+            </span>
+            <div class="chip-container AB">
+                <div *ngFor="let chip of getRenderableChips('ANY_CRAPS_BET'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c2r2 nb-tl" data-bet="HARDWAYS_BET_8">
+            <span class="large-dice lh">&#x2683; &#x2683;</span>
+            <i>9 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HARDWAYS_BET_8'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c2r3 nb-tl" data-bet="HARDWAYS_BET_10">
+            <span class="large-dice lh">&#x2684; &#x2684;</span>
+            <i>7 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HARDWAYS_BET_10'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c2r4 nb-tl" data-bet="HORN_BET_12">
+            <span class="large-dice lh">&#x2685; &#x2685;</span>
+            <i>30 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HORN_BET_12'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+        <div class="bet-area r-c2r5 nb-tl" data-bet="HORN_BET_11">
+            <span class="large-dice lh">&#x2684; &#x2685;</span>
+            <i>15 to 1</i>
+            <div class="chip-container HB">
+                <div *ngFor="let chip of getRenderableChips('HORN_BET_11'); let chipIndex = index"
+                    class="chip _{{ chip.value }}"
+                    [style.top.px]="chipIndex * -4">
+                    {{ chip.value }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

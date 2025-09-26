@@ -1,0 +1,44 @@
+<h1>Welcome to Craps Web</h1>
+
+<form #newGameForm="ngForm" (ngSubmit)="onSubmit(newGameForm)">
+    <!-- Player Name Input -->
+    <label for="playerName">Player name:</label>
+    <input 
+        ngModel 
+        #playerName="ngModel"
+        id="playerName" 
+        name="name" 
+        required 
+        minlength="3" 
+        maxlength="20" 
+        pattern="[A-Za-z0-9-._]+"
+    />
+    <br>
+
+    <!-- Table Size Input -->
+    <label for="tableSize">Select Table Size:</label>
+    <select 
+        id="dropdown" 
+        ngModel 
+        #tableSize="ngModel"
+        name="tableSize" 
+        required
+    >
+        <option *ngFor="let seat of tableSizeArray" [value]="seat">
+            {{ seat }}
+        </option>
+    </select>
+    <br>
+
+    <!-- Submit and Validation -->
+    <button type="submit">Play</button>
+    <div *ngIf="(playerName.invalid || tableSize.invalid) && newGameForm.submitted">
+        <p *ngIf="playerName.errors?.['required']">Player name is required.</p>
+        <p *ngIf="playerName.errors?.['minlength']">Player name must be at least 3 characters long.</p>
+        <p *ngIf="playerName.errors?.['maxlength']">Player name must not exceed 20 characters.</p>
+        <p *ngIf="playerName.errors?.['pattern']">Player name contains invalid characters.</p>
+        <p *ngIf="playerName.errors?.['innappropriateName']">That name is inappropriate. Please choose another.</p>
+        <p *ngIf="tableSize.errors?.['required']">Table size is required.</p>
+        
+    </div>
+</form>

@@ -1,0 +1,13 @@
+<div>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Shooter</th>
+        </tr>
+        <tr *ngFor="let player of table; let i = index">
+            <td>{{ player.name }}</td>
+            <td *ngIf="shooterIndex === i">*</td>
+        </tr>
+    </table>
+</div>
+

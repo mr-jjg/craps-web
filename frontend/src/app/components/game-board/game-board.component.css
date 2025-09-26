@@ -1,0 +1,249 @@
+/* General Page Styling */
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh; /* Centers the container vertically and horizontally */
+	margin: 0;
+	background-color: #f0f0f0; /* Light background for contrast */
+}
+
+/* Flex Container */
+.flex-container {
+	display: flex;
+	justify-content: center; /* Centers child containers horizontally */
+	align-items: center; /* Centers child containers vertically */
+	border: 1px solid #ccc; /* Optional border for visualization */
+	padding: 50px; /* Adds 50px space around the content containers */
+	background-color: #004B43;
+	box-sizing: content-box; /* Ensures padding is added to the content size */
+	
+}
+
+/* General Grid Container Styling */
+.l-grid-container, .r-grid-container {
+	display: inline-grid;
+	box-sizing: border-box; /* Ensures padding/borders don't affect layout */
+}
+
+/* Left Grid Container */
+.l-grid-container {
+	grid-template-columns: repeat(11, 50px); /* 11 columns of 50px each */
+	grid-template-rows: repeat(9, 50px); /* 9 rows of 50px each */
+}
+
+/* Right Grid Container */
+.r-grid-container {
+	grid-template-columns: repeat(2, 100px); /* 2 columns of 100px each */
+	grid-template-rows: repeat(6, 75px); /* 6 rows of 75px each */
+}
+
+/* Generic cell styles for grid containers */
+.bet-area {
+	border: 2px solid white;
+	font-family: "Broadway", "Times New Roman", Georgia, serif; /* Serif font */
+	color: white;
+	display: flex; /* Flexbox for centering */
+	flex-direction: column;
+	justify-content: center; /* Centers text horizontally */
+	align-items: center; /* Centers text vertically */
+	text-align: center; /* Ensures multi-line text stays centered */
+	position: relative;
+	z-index: 1;
+}
+
+/* Cell-specific styles within l-grid-container */
+.l-c1r1 { grid-column: 1 / span 1; grid-row: 1 / span 6; }
+.l-c1r7 { grid-column: 1 / span 1; grid-row: 7 / span 3; border-bottom-left-radius: 60px; }
+.l-c2r1 { grid-column: 2 / span 1; grid-row: 1 / span 6; }
+.l-c2r8 { grid-column: 2 / span 1; grid-row: 7 / span 2; border-bottom-left-radius: 30px; }
+
+
+.l-c2r9 { grid-column: 2 / span 9; grid-row: 9 / span 1; }
+.l-c3r1 { grid-column: 3 / span 2; grid-row: 1 / span 2; }
+.l-c3r3, .l-c3r5, .l-c3r8 { grid-column: 3 / span 7; }
+.l-c3r3 { grid-row: 3 / span 2; }
+.l-c3r5 { grid-row: 5 / span 3; border-bottom-left-radius: 20px; }
+.l-c3r8 { grid-row: 8 / span 1; }
+.l-c5r1, .l-c6r1, .l-c7r1, .l-c8r1, .l-c9r1, .l-c10r1 { grid-row: 1 / span 2; }
+.l-c10r1 { grid-column: 10 / span 1; }
+.l-c5r1 { grid-column: 5 / span 1; }
+.l-c10r3, .l-c10r4, .l-c10r5, .l-c10r6, .l-c10r7, .l-c10r8 { grid-column: 10 / span 2; }
+
+/* Items within the r-grid-container */
+.r-c1r1 { grid-column: 1 / span 2; grid-row: 1 / span 1; border-radius: 40px 40px 0 0; }
+.r-c1r2 { grid-column: 1 / span 1; grid-row: 2 / span 1; }
+.r-c1r3 { grid-column: 1 / span 1; grid-row: 3 / span 1; }
+.r-c1r4 { grid-column: 1 / span 1; grid-row: 4 / span 1; }
+.r-c1r5 { grid-column: 1 / span 1; grid-row: 5 / span 1; }
+.r-c1r6 { grid-column: 1 / span 2; grid-row: 6 / span 1; border-radius: 0 0 40px 40px; }
+.r-c2r2 { grid-column: 2 / span 1; grid-row: 2 / span 1; }
+.r-c2r3 { grid-column: 2 / span 1; grid-row: 3 / span 1; }
+.r-c2r4 { grid-column: 2 / span 1; grid-row: 4 / span 1; }
+.r-c2r5 { grid-column: 2 / span 1; grid-row: 5 / span 1; }
+
+/* Border fixing for l-grid-container */
+.l-grid-container > .nb- { border: 0; }
+.l-grid-container > .nb-tr { border-top: 0; border-right: 0; }
+.l-grid-container > .nb-trl { border-top: 0; border-right: 0; border-left: 0; }
+.l-grid-container > .nb-tl { border-top: 0; border-left: 0; }
+.l-grid-container > .nb-r { border-right: 0; }
+.l-grid-container > .nb-rb { border-right: 0; border-bottom: 0; }
+.l-grid-container > .nb-rl { border-right: 0; border-left: 0; }
+.l-grid-container > .nb-b { border-bottom: 0; }
+.l-grid-container > .nb-bl { border-bottom: 0; border-left: 0; }
+.l-grid-container > .nb-rbl { border-right: 0; border-bottom: 0; border-left: 0; }
+
+/* Border fixing for r-grid-container */
+.r-grid-container > .nb-t { border-top: 0; }
+.r-grid-container > .nb-tl { border-top: 0; border-left: 0; }
+
+/* Text and Dice Styling */
+.vertical-text {
+	writing-mode: vertical-lr; /* Text flows top to bottom */
+	text-align: center; /* Centers the text within the span */
+	white-space: nowrap; /* Prevents text from wrapping */
+}
+
+.slanted-text {
+	display: inline-block; /* Ensures proper rotation of inline elements */
+	transform: rotate(-45deg); /* Rotates text -45 degrees */
+	text-align: center; /* Aligns the text properly */
+	white-space: nowrap; /* Prevents wrapping for longer text */
+}
+
+.text-red { color: #8C2A2A; }
+.text-yellow { color: #FFDB58; }
+.text-white { color: white; }
+
+.large-dice { font-size: 2.8rem; letter-spacing: -0.2rem; }
+
+/* Utility Classes for Text Size and Line Height */
+.lh { line-height: 0.8; /* Ensures proper vertical alignment */ }
+.rem15 { font-size: 1.5rem; }
+.rem2 { font-size: 2rem; }
+.rem3 { font-size: 3rem; }
+.rem4 { font-size: 4rem; }
+span { vertical-align: middle; } /* The Don't Pass Bar and Dice don't line up correctly without this. */
+
+/* Chips and chip containers start here */
+.chip-container {
+	position: relative; /* Allows absolute positioning for chips */
+	width: 100%;       /* Fill the entire bet-area */
+	height: 100%;    /* Prevent chips from spilling out */
+	position: absolute;
+	pointer-events: none;
+	display: grid; /* Gridage */
+	box-sizing: border-box; /* Gridage */
+	/* border: 1px solid red; */
+}
+
+/* Grids for each bet : x columns of ypx each, u rows of wpx each */
+
+.PLB_1 {
+    grid-template-columns: 1fr; 
+    grid-template-rows: repeat(3, 1fr);
+    /* border: 1px solid yellow; */
+}
+
+.PLB_2 {
+    grid-template-columns: repeat(3, 1fr); 
+    grid-template-rows: 1fr;
+    /* border: 1px solid yellow; */
+}
+
+.DBP_1 {
+    grid-template-columns: 1fr; 
+    grid-template-rows: repeat(3, 1fr);
+    /* border: 1px solid yellow; */
+}
+
+.DBP_2 {
+    grid-template-columns: 1fr; 
+    grid-template-rows: repeat(3, 1fr); /* This one might need adjusting */
+    /* border: 1px solid yellow; */
+}
+
+.DCB {
+    grid-template-columns: repeat(2, 1fr); 
+    grid-template-rows: repeat(3, 1fr);
+    /* border: 1px solid yellow; */
+}
+
+.CB {
+    grid-template-columns: repeat(6, 1fr); 
+    grid-template-rows: 1fr;
+    /* border: 1px solid yellow; */
+}
+
+.FB {
+    grid-template-columns: repeat(6, 1fr); 
+    grid-template-rows: 1fr;
+    /* border: 1px solid yellow; */
+}
+
+.PB {
+    grid-template-columns: repeat(2, 1fr); 
+    grid-template-rows: repeat(3, 1fr);
+    /* border: 1px solid yellow; */
+}
+
+.AB {
+    grid-template-columns: repeat(3, 1fr); 
+    grid-template-rows: repeat(2, 1fr);
+    /* border: 1px solid yellow; */
+}
+
+.HB {
+    grid-template-columns: repeat(3, 1fr); 
+    grid-template-rows: repeat(2, 1fr);
+    /* border: 1px solid yellow; */
+}
+
+/* .pi6x1_0 { grid-column: 1 / span 1; grid-row: 1 / span 1; } /* u by w grid */
+/* .pi6x1_1 { grid-column: 2 / span 1; grid-row: 1 / span 1; } /* u by w grid */
+/* .pi6x1_2 { grid-column: 3 / span 1; grid-row: 1 / span 1; } /* u by w grid */
+/* .pi6x1_3 { grid-column: 4 / span 1; grid-row: 1 / span 1; } /* u by w grid */
+/* .pi6x1_4 { grid-column: 5 / span 1; grid-row: 1 / span 1; } /* u by w grid */
+/* .pi6x1_5 { grid-column: 6 / span 1; grid-row: 1 / span 1; } /* u by w grid */
+
+.chip {
+	position: absolute;
+	width: 24px;
+	height: 24px;
+	border: 2px dashed white;
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 0.6rem;
+	font-weight: bold;
+	color: white;
+	box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+	align-self: center; /* Center vertically */
+    justify-self: center;
+}
+
+._1 {
+	background-color: rgb(83, 77, 75);
+}
+
+._5 {
+	background-color: rgb(197, 45, 32);
+}
+
+._25 {
+	background-color: rgb(0, 115, 77);
+}
+
+._100 {
+	background-color: rgb(17, 15, 16);
+}
+
+._500 {
+	background-color: rgb(121, 69, 132);
+}
+
+._1000 {
+	background-color: rgb(238, 184, 44);
+}
