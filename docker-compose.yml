@@ -6,12 +6,20 @@ services:
       SERVER_FORWARD_HEADERS_STRATEGY: framework
     restart: unless-stopped
     networks: [appnet]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
 
   frontend:
     build: ./frontend
     image: craps-frontend:latest
     restart: unless-stopped
-    depends_on: [backend]
+    depends_on:
+      backend:
+        condition: service_healthy
     # Bind to loopback so it's not public yet
     ports:
       - "127.0.0.1:8080:80"
